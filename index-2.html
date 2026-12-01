@@ -126,6 +126,7 @@ body.ro #copy,body.ro nav button{pointer-events:auto;opacity:1}
 #pinDlg label{display:grid;gap:4px;font-weight:700;font-size:15px}
 #pinDlg input{font:inherit;font-size:18px;padding:10px 12px;border:2px solid #c9d6ee;border-radius:10px}
 #pinDlg .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+#newPinBox[hidden]{display:none!important}
 #pinMsg{color:#b3261e;font-weight:700;min-height:1.2em;margin:0}
 body.ro #pinDlg input,body.ro #pinDlg select,body.ro #pinDlg .btn,body.ro #date{pointer-events:auto;opacity:1}a.help{text-decoration:none}.help.inst{background:#fff;color:#173f86}.help.inst:hover{background:#e8f0ff}
 #board{position:fixed;inset:0;z-index:50;background:#0f2a5c;color:#fff;display:flex;flex-direction:column;font-size:clamp(16px,1.6vw,30px)}
@@ -163,7 +164,12 @@ body.boardmode{overflow:hidden}
   <h2>Sign in to make changes</h2>
   <p style="margin:0">Choose your name and type your personal PIN. This computer remembers you until you press <b>Lock</b>.</p>
   <label>Your name<select id="pinName" required style="font:inherit;font-size:18px;padding:10px 12px;border:2px solid #c9d6ee;border-radius:10px"><option value="">Loading names…</option></select></label>
-  <label>Your PIN<input id="pinCode" type="password" inputmode="numeric" autocomplete="off" maxlength="40" required></label>
+  <label><span id="pinCodeLbl">Your PIN</span><input id="pinCode" type="password" inputmode="numeric" autocomplete="off" maxlength="40" required></label>
+  <div id="newPinBox" hidden style="display:grid;gap:12px">
+    <label>New PIN (6 digits)<input id="pinNew" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6"></label>
+    <label>Type the new PIN again<input id="pinNew2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6"></label>
+  </div>
+  <p style="margin:0;font-size:15px"><a href="#" id="pinChangeLink">Change my PIN</a> · <a href="https://cccsupervision.wordpress.com/pin-request/" target="_blank" rel="noopener">Forgot your PIN?</a></p>
   <p id="pinMsg" role="alert"></p>
   <div class="row"><button type="button" class="btn" id="pinCancel" style="background:#e8eef9;color:#1f4fa3">Cancel</button><button class="btn main" id="pinOk">Unlock</button></div>
 </form></dialog>
@@ -261,7 +267,7 @@ body.boardmode{overflow:hidden}
     <ol>
       <li>Open the web address in Chrome, Edge, Safari or Firefox, on a computer, tablet, phone or TV browser.</li>
       <li>Anyone with the link can <b>view</b> the cover sheet, the timetable and the Display screen.</li>
-      <li>To <b>make changes</b>, press <b>Sign in</b> at the top, choose your name, type your personal PIN and press <b>Unlock</b>. The computer remembers you until you press <b>Lock</b>. On a shared computer, press Lock when you finish.</li>
+      <li>To <b>make changes</b>, press <b>Sign in</b> at the top, choose your name, type your personal PIN and press <b>Unlock</b>. The computer remembers you until you press <b>Lock</b>. On a shared computer, press Lock when you finish. To change your PIN, press <b>Sign in → Change my PIN</b>; if you forgot it, use <b>Forgot your PIN?</b> to ask for a new one.</li>
       <li>To open it like a program: in Chrome, open the ⋮ menu and choose <b>Cast, save and share → Install page as app</b>. In Edge, choose <b>Apps → Install this site as an app</b>.</li>
     </ol>
     <p>Only staff on the editors list can make changes, each with their own PIN from Ms Tisha Cox. Keep your PIN to yourself. The app needs an internet connection, because the shared data is stored online.</p>
@@ -738,14 +744,31 @@ const SUPA_ON=!!(SUPA_CFG.url&&SUPA_CFG.key&&!/PASTE/i.test(SUPA_CFG.url+SUPA_CF
   const unlocked=!!db.pin();
   $('#pinLbl').textContent=unlocked?('Lock ('+(await user.id())+')'):'Sign in';
   pb.onclick=async()=>{if(db.pin()){try{localStorage.removeItem('tss.pin')}catch(e){}location.reload();return}
-    $('#pinCode').value='';$('#pinMsg').textContent='';dlg.showModal();
+    $('#pinCode').value='';$('#pinMsg').textContent='';setChange(false);dlg.showModal();
     const sel=$('#pinName');let last='';try{last=localStorage.getItem('tss.name')||''}catch(e){}
     try{const list=await db.rpc('list_editors',{});sel.innerHTML='<option value="">Choose your name…</option>';
       (list||[]).forEach(u=>{const o=document.createElement('option');o.value=u.name;o.textContent=u.name+(u.role?' – '+u.role:'');if(u.name===last)o.selected=true;sel.appendChild(o)})}
     catch(e){sel.innerHTML='<option value="">Could not load names</option>';$('#pinMsg').textContent='Could not reach the database. Check the internet connection.'}};
   $('#pinCancel').onclick=()=>dlg.close();
+  let changing=false;
+  function setChange(on){changing=on;$('#newPinBox').hidden=!on;$('#pinNew').value='';$('#pinNew2').value='';
+    $('#pinCodeLbl').textContent=on?'Current PIN':'Your PIN';$('#pinOk').textContent=on?'Change PIN':'Unlock';
+    $('#pinChangeLink').textContent=on?'Back to sign in':'Change my PIN';$('#pinMsg').textContent=''}
+  $('#pinChangeLink').onclick=e=>{e.preventDefault();setChange(!changing)};
   $('#pinForm').onsubmit=async ev=>{ev.preventDefault();const n=$('#pinName').value.trim(),p=$('#pinCode').value.trim();
     if(!n||!p){$('#pinMsg').textContent='Choose your name and type your PIN.';return}
+    if(changing){
+      const a=$('#pinNew').value.trim(),b=$('#pinNew2').value.trim();
+      if(!/^[0-9]{6}$/.test(a)){$('#pinMsg').textContent='The new PIN must be exactly 6 digits.';return}
+      if(a!==b){$('#pinMsg').textContent='The two new PINs do not match.';return}
+      $('#pinMsg').textContent='Changing…';let r='';
+      try{r=await db.rpc('change_pin',{user_name:n,old_pin:p,new_pin:a})}catch(e){$('#pinMsg').textContent=/too many/i.test(e.message)?'Too many wrong PIN attempts. Wait 15 minutes and try again.':'Could not reach the database. Check the internet connection.';return}
+      if(r==='wrong'){$('#pinMsg').textContent='Your current PIN does not match that name.';return}
+      if(r==='taken'){$('#pinMsg').textContent='Please choose a different new PIN.';return}
+      if(r!=='ok'){$('#pinMsg').textContent='The new PIN must be exactly 6 digits.';return}
+      try{localStorage.setItem('tss.pin',a);localStorage.setItem('tss.name',n)}catch(e){}
+      $('#pinMsg').style.color='#1b7f3b';$('#pinMsg').textContent='Your PIN has been changed. Signing you in…';
+      setTimeout(()=>location.reload(),1200);return}
     $('#pinMsg').textContent='Checking…';
     let ok=false;try{const who=await db.rpc('sign_in',{user_name:n,p});ok=!!who}catch(e){$('#pinMsg').textContent=/too many/i.test(e.message)?'Too many wrong PIN attempts. Wait 15 minutes and try again.':'Could not reach the database. Check the internet connection.';return}
     if(!ok){$('#pinMsg').textContent='That PIN does not match that name. Try again.';return}

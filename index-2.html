@@ -127,7 +127,7 @@ body.ro #copy,body.ro nav button{pointer-events:auto;opacity:1}
 #pinDlg input{font:inherit;font-size:18px;padding:10px 12px;border:2px solid #c9d6ee;border-radius:10px}
 #pinDlg .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 #pinMsg{color:#b3261e;font-weight:700;min-height:1.2em;margin:0}
-body.ro #pinDlg input,body.ro #pinDlg .btn,body.ro #date{pointer-events:auto;opacity:1}a.help{text-decoration:none}.help.inst{background:#fff;color:#173f86}.help.inst:hover{background:#e8f0ff}
+body.ro #pinDlg input,body.ro #pinDlg select,body.ro #pinDlg .btn,body.ro #date{pointer-events:auto;opacity:1}a.help{text-decoration:none}.help.inst{background:#fff;color:#173f86}.help.inst:hover{background:#e8f0ff}
 #board{position:fixed;inset:0;z-index:50;background:#0f2a5c;color:#fff;display:flex;flex-direction:column;font-size:clamp(16px,1.6vw,30px)}
 #board[hidden]{display:none}
 body.boardmode{overflow:hidden}
@@ -160,10 +160,10 @@ body.boardmode{overflow:hidden}
 </head>
 <body>
 <dialog id="pinDlg"><form method="dialog" id="pinForm">
-  <h2>Staff PIN</h2>
-  <p style="margin:0">Type your name and the staff PIN to make changes. This computer remembers it until you press <b>Lock</b>.</p>
-  <label>Your name<input id="pinName" autocomplete="name" maxlength="60" required></label>
-  <label>Staff PIN<input id="pinCode" type="password" inputmode="numeric" autocomplete="off" maxlength="40" required></label>
+  <h2>Sign in to make changes</h2>
+  <p style="margin:0">Choose your name and type your personal PIN. This computer remembers you until you press <b>Lock</b>.</p>
+  <label>Your name<select id="pinName" required style="font:inherit;font-size:18px;padding:10px 12px;border:2px solid #c9d6ee;border-radius:10px"><option value="">Loading names…</option></select></label>
+  <label>Your PIN<input id="pinCode" type="password" inputmode="numeric" autocomplete="off" maxlength="40" required></label>
   <p id="pinMsg" role="alert"></p>
   <div class="row"><button type="button" class="btn" id="pinCancel" style="background:#e8eef9;color:#1f4fa3">Cancel</button><button class="btn main" id="pinOk">Unlock</button></div>
 </form></dialog>
@@ -176,7 +176,7 @@ body.boardmode{overflow:hidden}
       <p class="sub">2026–2027 timetable · 6-day cycle · periods 1–8</p>
     </div>
     <span class="sync" id="sync" role="status" hidden></span>
-    <div class="topbtns"><button class="help inst" id="pinBtn" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="pinLbl">Staff PIN</span></button><a class="help inst" id="goHome" href="https://cccsupervision.wordpress.com/" target="_blank" rel="noopener" title="Back to the Teacher Supervision Schedule website"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></a><button class="help inst" id="openBoard"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 2l4 3 4-3M7 21h10"/></svg><span>Display screen</span></button><button class="help inst" id="installApp" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Install desktop app</span></button><button class="help" id="openHelp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg><span>User Manual</span></button></div>
+    <div class="topbtns"><button class="help inst" id="pinBtn" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="pinLbl">Sign in</span></button><a class="help inst" id="goHome" href="https://cccsupervision.wordpress.com/" target="_blank" rel="noopener" title="Back to the Teacher Supervision Schedule website"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></a><button class="help inst" id="openBoard"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 2l4 3 4-3M7 21h10"/></svg><span>Display screen</span></button><button class="help inst" id="installApp" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Install desktop app</span></button><button class="help" id="openHelp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg><span>User Manual</span></button></div>
   </div>
   <nav role="tablist">
     <button role="tab" data-tab="cover" aria-selected="true">Today's cover</button>
@@ -261,10 +261,10 @@ body.boardmode{overflow:hidden}
     <ol>
       <li>Open the web address in Chrome, Edge, Safari or Firefox, on a computer, tablet, phone or TV browser.</li>
       <li>Anyone with the link can <b>view</b> the cover sheet, the timetable and the Display screen.</li>
-      <li>To <b>make changes</b>, press <b>Staff PIN</b> at the top, type your name and the staff PIN, and press <b>Unlock</b>. The computer remembers it until you press <b>Lock</b>. On a shared computer, press Lock when you finish.</li>
+      <li>To <b>make changes</b>, press <b>Sign in</b> at the top, choose your name, type your personal PIN and press <b>Unlock</b>. The computer remembers you until you press <b>Lock</b>. On a shared computer, press Lock when you finish.</li>
       <li>To open it like a program: in Chrome, open the ⋮ menu and choose <b>Cast, save and share → Install page as app</b>. In Edge, choose <b>Apps → Install this site as an app</b>.</li>
     </ol>
-    <p>Ms Tisha Cox gives out the staff PIN. Keep it among staff. The app needs an internet connection, because the shared data is stored online.</p>
+    <p>Only staff on the editors list can make changes, each with their own PIN from Ms Tisha Cox. Keep your PIN to yourself. The app needs an internet connection, because the shared data is stored online.</p>
     <p>The app has four tabs: <b>Today's cover</b> (make the daily sheet), <b>Timetable</b> (each teacher's lessons), <b>Teachers &amp; settings</b> (staff, subjects, cover counts) and <b>User Manual</b> (this manual). The <b>Display screen</b> button shows today's supervision full screen for a TV, and the <b>Home</b> button takes you back to the Teacher Supervision Schedule website.</p>
 
     <h3 id="m-daily">Making the daily cover sheet</h3>
@@ -320,7 +320,7 @@ body.boardmode{overflow:hidden}
 
     <h3 id="m-share">Working together (shared use)</h3>
     <p>Every change saves for everyone straight away, and other people's changes appear within about five seconds: the timetable, staff list, Do not use list, each day's absences, late teachers and cover sheet, and cover totals.</p>
-    <p><b>Who can edit:</b> anyone who has unlocked the app with the <b>staff PIN</b> can enter and change information. Without the PIN the app is view only. The name you type when you unlock appears as “Last updated by” under the cover sheet. If the PIN is changed, everyone presses Lock and unlocks again with the new PIN.</p>
+    <p><b>Who can edit:</b> only the staff on the editors list, each signed in with their own PIN. Everyone else can view. Your name appears as “Last updated by” under the cover sheet. If your PIN is changed, press Lock and sign in again with the new one.</p>
     <p><b>Status at the top right:</b> a green dot with “Shared · changes save for everyone” means all is well; a yellow message means a change could not be saved or the shared data cannot be reached. Under the cover sheet the app shows who last updated that day's sheet, and when. If two people change the same teacher at the same moment, the last change wins, so agree who makes the cover sheet each morning. <b>Reload school timetable</b> and <b>Start empty</b> affect everyone.</p>
 
     <h3 id="m-save">Saving and backups</h3>
@@ -333,7 +333,7 @@ body.boardmode{overflow:hidden}
       <tr><td>The wrong lessons appear</td><td>The cycle day is probably wrong. Change it and make the sheet again.</td></tr>
       <tr><td>A teacher is picked while teaching</td><td>Their timetable is missing that lesson. Fix it on the Timetable tab.</td></tr>
       <tr><td>Copy does nothing</td><td>Select the sheet with the mouse and press Ctrl+C.</td></tr>
-      <tr><td>Yellow message at the top</td><td>Check your internet connection. If it says view only, press <b>Staff PIN</b>. If it says wrong PIN, the PIN may have changed: press Lock and unlock with the new one.</td></tr>
+      <tr><td>Yellow message at the top</td><td>Check your internet connection. If it says view only, press <b>Sign in</b>. If it says your PIN is no longer valid, press Lock and sign in with your new PIN.</td></tr>
       <tr><td>Nothing loads after a long holiday</td><td>The free database pauses after 7 days without use. Ms Cox signs in at supabase.com, opens the project and presses <b>Restore project</b>. It takes a few minutes.</td></tr>
     </tbody></table>
         <p><b>Good habits:</b> pick the cycle day first every morning, keep the Do not use list current, press Confirm &amp; count once a day and copy a backup now and then.</p>
@@ -736,28 +736,32 @@ const SUPA_ON=!!(SUPA_CFG.url&&SUPA_CFG.key&&!/PASTE/i.test(SUPA_CFG.url+SUPA_CF
   /* staff PIN button */
   const pb=$('#pinBtn'),dlg=$('#pinDlg');pb.hidden=false;
   const unlocked=!!db.pin();
-  $('#pinLbl').textContent=unlocked?('Lock ('+(await user.id())+')'):'Staff PIN';
-  pb.onclick=()=>{if(db.pin()){try{localStorage.removeItem('tss.pin')}catch(e){}location.reload();return}
-    try{$('#pinName').value=localStorage.getItem('tss.name')||''}catch(e){}$('#pinCode').value='';$('#pinMsg').textContent='';dlg.showModal()};
+  $('#pinLbl').textContent=unlocked?('Lock ('+(await user.id())+')'):'Sign in';
+  pb.onclick=async()=>{if(db.pin()){try{localStorage.removeItem('tss.pin')}catch(e){}location.reload();return}
+    $('#pinCode').value='';$('#pinMsg').textContent='';dlg.showModal();
+    const sel=$('#pinName');let last='';try{last=localStorage.getItem('tss.name')||''}catch(e){}
+    try{const list=await db.rpc('list_editors',{});sel.innerHTML='<option value="">Choose your name…</option>';
+      (list||[]).forEach(u=>{const o=document.createElement('option');o.value=u.name;o.textContent=u.name+(u.role?' – '+u.role:'');if(u.name===last)o.selected=true;sel.appendChild(o)})}
+    catch(e){sel.innerHTML='<option value="">Could not load names</option>';$('#pinMsg').textContent='Could not reach the database. Check the internet connection.'}};
   $('#pinCancel').onclick=()=>dlg.close();
   $('#pinForm').onsubmit=async ev=>{ev.preventDefault();const n=$('#pinName').value.trim(),p=$('#pinCode').value.trim();
-    if(!n||!p){$('#pinMsg').textContent='Type your name and the PIN.';return}
+    if(!n||!p){$('#pinMsg').textContent='Choose your name and type your PIN.';return}
     $('#pinMsg').textContent='Checking…';
-    let ok=false;try{ok=!!(await db.rpc('check_pin',{p}))}catch(e){$('#pinMsg').textContent=/too many/i.test(e.message)?'Too many wrong PIN attempts. Wait 15 minutes and try again.':'Could not reach the database. Check the internet connection.';return}
-    if(!ok){$('#pinMsg').textContent='Wrong PIN. Try again.';return}
+    let ok=false;try{const who=await db.rpc('sign_in',{user_name:n,p});ok=!!who}catch(e){$('#pinMsg').textContent=/too many/i.test(e.message)?'Too many wrong PIN attempts. Wait 15 minutes and try again.':'Could not reach the database. Check the internet connection.';return}
+    if(!ok){$('#pinMsg').textContent='That PIN does not match that name. Try again.';return}
     try{localStorage.setItem('tss.pin',p);localStorage.setItem('tss.name',n)}catch(e){}
     location.reload()};
   const st=$('#sync');st.hidden=false;
   const setSt=(t,cls)=>{st.textContent=t;st.className='sync '+(cls||'')};
   setSt('Connecting to shared data…');
   let canWrite=true;try{const c=await user?.can('data.write');if(c===false)canWrite=false}catch(e){}
-  if(!canWrite){document.body.classList.add('ro');setSt(db.pin()?'Wrong PIN · press Lock, then Staff PIN to try again':'View only · press Staff PIN to make changes','warn')}
+  if(!canWrite){document.body.classList.add('ro');setSt(db.pin()?'Your PIN is no longer valid · press Lock, then Sign in again':'View only · press Sign in to make changes','warn')}
   const me=user?await user.id():null;
   const sent={},chain={};
   const write=(path,obj)=>{const j=obj===null?'DEL':JSON.stringify(obj);if(sent[path]===j)return;sent[path]=j;
     chain[path]=(chain[path]||Promise.resolve()).then(()=>obj===null?db.doc(path).delete():db.doc(path).set(obj))
       .then(()=>{if(canWrite)setSt('Shared · all changes saved for everyone','ok')})
-      .catch(e=>{if(e&&e.code==='invalid_argument'){canWrite=false;document.body.classList.add('ro');setSt('View only · the staff PIN was not accepted','warn')}else setSt('Could not save a change. Check your connection.','warn')})};
+      .catch(e=>{if(e&&e.code==='invalid_argument'){canWrite=false;document.body.classList.add('ro');setSt('View only · your PIN was not accepted','warn')}else setSt('Could not save a change. Check your connection.','warn')})};
   const teacherDoc=(t,i)=>({name:t.name,dnu:!!t.dnu,subject:t.subject||'',order:i,tt:S.tt[t.id]||{},ls:(S.ls&&S.ls[t.id])||{},covers:S.count[t.id]||0});
   let syncPending=false,known=new Set(),tSync=null,tDay=null,editing=false,pending=false,unsubDay=null,loaded=false;
   function syncNow(){
@@ -779,7 +783,7 @@ const SUPA_ON=!!(SUPA_CFG.url&&SUPA_CFG.key&&!/PASTE/i.test(SUPA_CFG.url+SUPA_CF
   const done=()=>{clearTimeout(timer)};
   db.collection('teachers').onSnapshot(snap=>{
     if(snap.metadata.hasPendingWrites||syncPending)return;
-    if(snap.empty){if(!snap.metadata.fromCache){done();loaded=true;if(canWrite&&S.teachers.length){syncNow();setSt('Loading the school timetable into the shared database…','ok')}else setSt(canWrite?'The shared timetable is empty. Use “Reload school timetable” on Teachers & settings to load it for everyone.':'The shared timetable is empty. A staff member with the PIN needs to open the app once to load it.','warn')}return}
+    if(snap.empty){if(!snap.metadata.fromCache){done();loaded=true;if(canWrite&&S.teachers.length){syncNow();setSt('Loading the school timetable into the shared database…','ok')}else setSt(canWrite?'The shared timetable is empty. Use “Reload school timetable” on Teachers & settings to load it for everyone.':'The shared timetable is empty. An editor needs to sign in once to load it.','warn')}return}
     const docs=snap.docs.map(d=>({id:d.id,v:d.data()})).sort((a,b)=>(a.v.order??0)-(b.v.order??0));
     S.teachers=docs.map(d=>({id:d.id,name:String(d.v.name||''),dnu:!!d.v.dnu,subject:String(d.v.subject||'')}));
     S.tt={};S.ls={};S.count={};known=new Set();
